@@ -6779,7 +6779,6 @@ store.ft.nest.com
 store.nest.com
 support-assets.nest.com
 support.nest.com
-tephra.ft.nest.com
 time.nest.com
 training.nest.com
 updates.nest.com
