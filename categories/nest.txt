@@ -1,5 +1,5 @@
 # This blocklist helps to restrict access to Google and its domains. Contribute at https://github.com/nickspaargaren/no-google
-# Last updated: 2026-11-28
+# Last updated: 2026-12-08
 # Nest
 
 0.0.0.0 accounts.ft.nest.com
@@ -81,7 +81,6 @@
 0.0.0.0 store.nest.com
 0.0.0.0 support-assets.nest.com
 0.0.0.0 support.nest.com
-0.0.0.0 tephra.ft.nest.com
 0.0.0.0 time.nest.com
 0.0.0.0 training.nest.com
 0.0.0.0 updates.nest.com
