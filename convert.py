@@ -204,6 +204,31 @@ class DomainBlocklistConverter:
                         base_domains.add(".".join(parts[-2:]))
         return sorted(base_domains)
 
+    def wildcard_report(self):
+        """Report wildcard parents that are not explicitly listed."""
+        domains = {
+            entry.lower()
+            for entries in self.data.values()
+            for entry in entries
+            if entry
+        }
+        sources = defaultdict(list)
+        for domain in sorted(domains):
+            for parent in self._get_wildcard_domains([domain]):
+                if parent not in domains:
+                    sources[parent].append(domain)
+
+        print(f"## Wildcard parents absent from the source list: {len(sources)}\n")
+        if sources:
+            print(
+                "Review these rules for unintended blocking. No rules were changed.\n"
+            )
+            print("| Wildcard parent | Source hostnames |")
+            print("| --- | --- |")
+            for parent, hosts in sorted(sources.items()):
+                hostnames = "<br>".join(f"`{host}`" for host in hosts)
+                print(f"| `{parent}` | {hostnames} |")
+
     def wildcards(self):
         """
         Produce wildcards-domains file with only base domains for wildcard blocking.
@@ -288,6 +313,9 @@ def run(action: str):
     if action == "json":
         converter.dump()
         sys.exit()
+    if action == "wildcard_report":
+        converter.wildcard_report()
+        return
 
     # Either invoke specific action, or expand to all actions.
     if action == "all":
@@ -315,7 +343,7 @@ if __name__ == "__main__":
         "wildcards",
         "categories",
     ]
-    special_candidates = ["all", "duplicates", "json"]
+    special_candidates = ["all", "duplicates", "json", "wildcard_report"]
     subcommand = None
     try:
         subcommand = sys.argv[1]

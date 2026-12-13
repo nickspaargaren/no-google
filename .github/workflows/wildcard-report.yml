@@ -1,0 +1,16 @@
+name: Review wildcard coverage
+on:
+  schedule:
+    - cron: '30 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Report wildcard parents absent from the source list
+        run: python3 convert.py wildcard_report >> "$GITHUB_STEP_SUMMARY"
