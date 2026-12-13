@@ -4,7 +4,7 @@ on:
     - cron: '0 2 * * 0' # Runs weekly on Sunday at 2 AM UTC
 jobs:
   dns-check:
-    name: Remove domains without NS records
+    name: Review domains returning NXDOMAIN
     runs-on: ubuntu-latest
     steps:
       - name: Set dynamic branch name
@@ -25,25 +25,25 @@ jobs:
           cache: 'pip'
       - name: Install Requirements
         run: pip install -r requirements.txt
-      - name: Check if list includes domains without NS records
+      - name: Check for NXDOMAIN responses
         run: |
           cd scripts
-          python3 dnscheck.py
+          python3 dnscheck.py --report "$RUNNER_TEMP/dns-report.md"
       - name: Check for changes
         id: check_changes
         run: |
           if [[ `git status --porcelain pihole-google.txt` ]]; then
-            echo "Domains found without NS records"
+            echo "NXDOMAIN responses found"
             echo "changes_detected=true" >> $GITHUB_ENV
           else
-            echo "No domains without NS records found"
+            echo "No NXDOMAIN responses found"
             echo "changes_detected=false" >> $GITHUB_ENV
           fi
       - name: Commit updated pihole-google.txt
         if: env.changes_detected == 'true'
         run: |
           git add pihole-google.txt
-          git commit -am "Remove domains without NS records"
+          git commit -m "Remove domains returning NXDOMAIN"
           git push origin ${{ env.branch_name }}
       - name: Install GitHub CLI (gh)
         if: env.changes_detected == 'true'
@@ -58,5 +58,5 @@ jobs:
           gh pr create \
             --base master \
             --head ${{ env.branch_name }} \
-            --title "Automated DNS Update: Remove domains without NS records" \
-            --body "This PR contains the weekly updates to the DNS list by removing domains without NS records."
+            --title "Weekly DNS check: remove domains returning NXDOMAIN" \
+            --body-file "$RUNNER_TEMP/dns-report.md"
