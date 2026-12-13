@@ -109,7 +109,7 @@ Then execute it. It should add all of the above regex automatically.
 
 <details>
   <summary>Can I use it with <a href="https://nextdns.io">NextDNS</a>?</summary>
-  <p>Yep! It is available in NextDNS' list of domains, labeled "No Google." NextDNS uses wildcard-domain filters, so you may need to manually allow specific services; otherwise, it will block <i>everything</i>i> related to Google.</p>
+  <p>Yep! It is available in NextDNS’ list of domains, labeled "No Google." NextDNS uses wildcard-domain filters, so you may need to manually allow specific services; otherwise, it will block <i>everything</i> related to Google.</p>
 </details>
 
 <details>
