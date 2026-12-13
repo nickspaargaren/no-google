@@ -16,7 +16,9 @@ def weekly_check(tmp_path):
     def run(day, second=dns.resolver.NXDOMAIN):
         addresses = []
 
-        def resolve(resolver, *args, **kwargs):
+        def resolve(resolver, domain, *args, **kwargs):
+            if domain != "mail.example.com":
+                return
             addresses.extend(resolver.nameservers)
             if len(addresses) == 1:
                 raise dns.resolver.NXDOMAIN
@@ -34,6 +36,48 @@ def weekly_check(tmp_path):
         return source.read_text(), report.read_text()
 
     return run
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        dns.resolver.NXDOMAIN,
+        dns.resolver.NoAnswer,
+        dns.resolver.NoNameservers,
+        dns.resolver.LifetimeTimeout,
+    ],
+)
+def test_failed_preflight_stops_before_scan(tmp_path, error):
+    source = tmp_path / "list"
+    source.write_text("mail.example.com\n")
+    history = tmp_path / "history"
+    history.write_text('{"date":"2026-01-04","domains":["mail.example.com"]}')
+    report = tmp_path / "report"
+    calls = []
+
+    def resolve(resolver, domain, record_type, **kwargs):
+        call = (resolver.nameservers[0], domain, record_type)
+        calls.append(call)
+        if call == ("9.9.9.10", "www.youtube.com", "AAAA"):
+            raise error
+
+    with patch.object(dns.resolver.Resolver, "resolve", resolve):
+        with pytest.raises(RuntimeError, match=r"9\.9\.9\.10 www\.youtube\.com AAAA"):
+            check_list(source, history, date(2026, 1, 11), report)
+
+    assert set(calls) == {
+        (address, domain, record_type)
+        for address in ("1.1.1.1", "9.9.9.10")
+        for domain, record_type in (
+            ("google.com", "NS"),
+            ("www.google.com", "AAAA"),
+            ("youtube.com", "NS"),
+            ("www.youtube.com", "AAAA"),
+        )
+    }
+    assert source.read_text() == "mail.example.com\n"
+    assert history.read_text() == '{"date":"2026-01-04","domains":["mail.example.com"]}'
+    assert not report.exists()
 
 
 def test_two_weeks_required(weekly_check):

@@ -11,12 +11,28 @@ SOURCE = Path(__file__).resolve().parents[1] / "pihole-google.txt"
 NAMESERVERS = ("1.1.1.1", "9.9.9.10")  # Cloudflare and unfiltered Quad9
 
 
+def query(address, domain, record_type):
+    resolver = dns.resolver.Resolver(configure=False)
+    resolver.nameservers = [address]
+    resolver.resolve(domain, record_type, lifetime=4, search=False)
+
+
+def check_resolvers():
+    for address in NAMESERVERS:
+        for zone in ("google.com", "youtube.com"):
+            for name, record_type in ((zone, "NS"), (f"www.{zone}", "AAAA")):
+                try:
+                    query(address, name, record_type)
+                except dns.exception.DNSException as error:
+                    raise RuntimeError(
+                        f"DNS preflight failed: {address} {name} {record_type}: {error}"
+                    ) from error
+
+
 def confirmed_missing(domain):
     for address in NAMESERVERS:
-        resolver = dns.resolver.Resolver(configure=False)
-        resolver.nameservers = [address]
         try:
-            resolver.resolve(domain, "NS", lifetime=4, search=False)
+            query(address, domain, "NS")
         except dns.resolver.NXDOMAIN:
             continue
         except dns.exception.DNSException:
@@ -27,6 +43,7 @@ def confirmed_missing(domain):
 
 
 def check_list(source, history, today, report=None):
+    check_resolvers()
     previous = set()
     if history.exists():
         state = json.loads(history.read_text())
