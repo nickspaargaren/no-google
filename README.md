@@ -12,36 +12,28 @@ Reduce Google's tracking, data collection, and ad profiling with this blocklist!
 
 Feel free to criticize our blocklist to improve it. Suggestions are welcome!
 
-- **Domains**: For your DNS solution
+## DNS blocklists
 
-| Type | Domains |
-| -- | -- |
-| [Domains](google-domains) | 0 |
-| [Wildcard Domains](wildcards-domains) | 0 |
-| [AdGuard](pihole-google-adguard.txt) | 0 |
-| [AdGuard ^$important](pihole-google-adguard-important.txt) | 0 |
-| [DNSMasq](pihole-google-dnsmasq.conf) | 0 |
-| [Pi-hole](pihole-google.txt) | 0 |
-| [RPZ](pihole-google-rpz.txt) | 0 |
-| [Unbound](pihole-google-unbound.conf) | 0 |
+| Format | Direct download |
+| --- | --- |
+| Pi-hole (plain domains) | [pihole-google.txt](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google.txt) |
+| Hosts file | [google-domains](https://raw.githubusercontent.com/nickspaargaren/no-google/master/google-domains) |
+| Wildcard domains | [wildcards-domains](https://raw.githubusercontent.com/nickspaargaren/no-google/master/wildcards-domains) |
+| AdGuard | [pihole-google-adguard.txt](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google-adguard.txt) |
+| AdGuard (`$important`) | [pihole-google-adguard-important.txt](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google-adguard-important.txt) |
+| dnsmasq | [pihole-google-dnsmasq.conf](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google-dnsmasq.conf) |
+| RPZ | [pihole-google-rpz.txt](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google-rpz.txt) |
+| Unbound | [pihole-google-unbound.conf](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google-unbound.conf) |
 
+## How do I use it with Pi-hole?
 
-- **IP/ASN**: For Firewall
+Add this URL to your Pi-hole blocklist settings:
 
-| Type | Records |
-| -- | -- |
-| [ASN](data/ASN.txt) | 0 |
-| [IPv4 CIDR](data/cidr_ipv4.txt) | 0 |
-| [IPv6 CIDR](data/cidr_ipv6.txt) | 0 |
+```
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google.txt
+```
 
-
----
-
-### How to use it on my Pi-hole?
-
-Simply go to your blocklist settings and add the `Pi-hole` list above.
-
-Or a selection of each domains :
+To block only selected categories, add one or more of these URLs instead:
 
 ```
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/analyticsparsed
@@ -59,8 +51,6 @@ https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/pro
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
 ```
-
-(Combining those with the main whole filter is useless and not recommended, however, feel free to combine the different smaller filters)
 
 ### :warning: Important regex filters not included in blocklist
 
