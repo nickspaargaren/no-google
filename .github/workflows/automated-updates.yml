@@ -18,28 +18,8 @@ jobs:
       with:
         python-version: 3.14
         cache: 'pip'
-    - name: Update categories
-      run: |
-        python3 convert.py categories
-    - name: Update AdGuard lists
-      run: |
-        python3 convert.py adguard
-        python3 convert.py adguard_important
-    - name: Update parsed list
-      run: |
-        python3 convert.py pihole
-    - name: Update wildcards-domains list
-      run: |
-        python3 convert.py wildcards
-    - name: Update Unbound list
-      run: |
-        python3 convert.py unbound
-    - name: Update DNSMasq list
-      run: |
-        python3 convert.py dnsmasq
-    - name: Update RPZ list
-      run: |
-        python3 convert.py rpz
+    - name: Generate all blocklists
+      run: python3 convert.py all
     - name: Commit automated updates
       run: |
         git add . && git commit -am "Automated update
