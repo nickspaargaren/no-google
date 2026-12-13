@@ -18,6 +18,14 @@ whois: ## Check all domains with whois
 dnscheck: ## Check all domains if they have a response
 	@. .venv/bin/activate; cd scripts && python dnscheck.py
 
+.PHONY: sort sort-check
+
+sort: ## Sort domains within each category
+	@python3 scripts/sort_domains.py
+
+sort-check: ## Check category ordering without editing the list
+	@python3 scripts/sort_domains.py --check
+
 codestyle-check: ## Check all Python scripts code style
 	@. .venv/bin/activate; black . --check
 
