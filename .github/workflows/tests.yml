@@ -1,6 +1,18 @@
 name: Tests
 on: push
 jobs:
+  formats:
+    name: Generated blocklist formats
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.14
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests
+
   code-style:
     name: Code style
     runs-on: ubuntu-latest
