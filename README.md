@@ -35,12 +35,6 @@ Feel free to criticize our blocklist to improve it. Suggestions are welcome!
 | [IPv6 CIDR](data/cidr_ipv6.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv6.txt` |
 
 
-
-💡 **Were you using Google?**
-
-Want to muddy the `ad profiles` built from your browsing by Google? [Fauxx](https://f-droid.org/en/packages/com.fauxx.full/) is a free, open-source Android/Desktop app that generates believable [decoy activity](https://github.com/digital-grease/fauxx) in the background - searches, website visits, and DNS lookups across a range of topics - so ad networks and data brokers receive signals that don't reflect your real interests.
-
-
 ---
 
 ### How to use it on my Pi-hole?
