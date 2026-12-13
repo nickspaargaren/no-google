@@ -15,7 +15,7 @@ jobs:
         run: black . --check
 
   duplicates:
-    name: No duplicate domains in list
+    name: Valid and unique domains
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
           python-version: 3.14
           cache: "pip"
       - run: pip install -r requirements.txt
-      - name: Check for duplicate lines
+      - name: Validate hostnames and check for duplicates
         run: |
           cd scripts
           python3 tests.py --type duplicates
