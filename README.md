@@ -38,7 +38,7 @@ Feel free to criticize our blocklist to improve it. Suggestions are welcome!
 
 💡 **Were you using Google?**
 
-Want to muddy the `ad profiles` built from your browsing by Google? [Fauxx](https://f-droid.org/en/packages/com.fauxx.full/) is a free, open-source Android app that generates believable decoy activity in the background - searches, website visits, and DNS lookups across a range of topics - so ad networks and data brokers receive signals that don't reflect your real interests. You can optionally tailor decoys using your interests or imported ad-profile data, set active hours, and review or export an activity log.
+Want to muddy the `ad profiles` built from your browsing by Google? [Fauxx](https://f-droid.org/en/packages/com.fauxx.full/) is a free, open-source Android/Desktop app that generates believable [decoy activity](https://github.com/digital-grease/fauxx) in the background - searches, website visits, and DNS lookups across a range of topics - so ad networks and data brokers receive signals that don't reflect your real interests.
 
 
 ---
