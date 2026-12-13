@@ -1,2 +1,3 @@
 /.idea
 .venv
+/.dns-history.json

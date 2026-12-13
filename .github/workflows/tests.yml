@@ -44,6 +44,14 @@ jobs:
       - name: Check unbound list
         run: unbound-checkconf unbound.conf
 
+  dns-confirmation:
+    name: Verify weekly DNS confirmation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-python
+      - run: python -m pytest tests/test_dnscheck.py
+
   dnsmasq:
     name: Check DNSMasq list
     runs-on: ubuntu-latest
