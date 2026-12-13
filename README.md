@@ -14,25 +14,25 @@ Feel free to criticize our blocklist to improve it. Suggestions are welcome!
 
 - **Domains**: For your DNS solution
 
-| Type | URL |
+| Type | Domains |
 | -- | -- |
-| [Domains](google-domains) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/google-domains` |
-| [Wildcard Domains](wildcards-domains) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/wildcards-domains` |
-| [AdGuard](pihole-google-adguard.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-adguard.txt` |
-| [AdGuard ^$important](pihole-google-adguard-important.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-adguard-important.txt` |
-| [DNSMasq](pihole-google-dnsmasq.conf) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-dnsmasq.conf` |
-| [Pi-hole](pihole-google.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google.txt` |
-| [RPZ](pihole-google-rpz.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-rpz.txt` |
-| [Unbound](pihole-google-unbound.conf) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-unbound.conf` |
+| [Domains](google-domains) | 0 |
+| [Wildcard Domains](wildcards-domains) | 0 |
+| [AdGuard](pihole-google-adguard.txt) | 0 |
+| [AdGuard ^$important](pihole-google-adguard-important.txt) | 0 |
+| [DNSMasq](pihole-google-dnsmasq.conf) | 0 |
+| [Pi-hole](pihole-google.txt) | 0 |
+| [RPZ](pihole-google-rpz.txt) | 0 |
+| [Unbound](pihole-google-unbound.conf) | 0 |
 
 
 - **IP/ASN**: For Firewall
 
-| Type | URL |
+| Type | Records |
 | -- | -- |
-| [ASN](data/ASN.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/ASN.txt` |
-| [IPv4 CIDR](data/cidr_ipv4.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv4.txt` |
-| [IPv6 CIDR](data/cidr_ipv6.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv6.txt` |
+| [ASN](data/ASN.txt) | 0 |
+| [IPv4 CIDR](data/cidr_ipv4.txt) | 0 |
+| [IPv6 CIDR](data/cidr_ipv6.txt) | 0 |
 
 
 ---
