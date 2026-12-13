@@ -31,6 +31,8 @@ jobs:
         run: |
           cd scripts
           python3 tests.py --type regex
+      - name: Verify Google Video regex coverage
+        run: python -m pytest tests/test_googlevideo.py
 
   unbound:
     name: Check Unbound list
