@@ -1,0 +1,16 @@
+name: Review Google Workspace domain candidates
+on:
+  schedule:
+    - cron: '15 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare Drive and Sites hosts with the blocklist
+        run: python3 scripts/workspace_discovery.py >> "$GITHUB_STEP_SUMMARY"
