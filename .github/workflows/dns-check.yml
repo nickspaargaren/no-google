@@ -18,13 +18,7 @@ jobs:
       - run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-      - name: Python setup
-        uses: actions/setup-python@v7
-        with:
-          python-version: 3.14
-          cache: 'pip'
-      - name: Install Requirements
-        run: pip install -r requirements.txt
+      - uses: ./.github/actions/setup-python
       - name: Check for NXDOMAIN responses
         run: |
           cd scripts

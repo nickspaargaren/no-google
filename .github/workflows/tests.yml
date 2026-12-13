@@ -6,11 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: 3.14
-          cache: "pip"
-      - run: pip install -r requirements.txt
+      - uses: ./.github/actions/setup-python
       - name: Check
         run: black . --check
 
@@ -19,11 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: 3.14
-          cache: "pip"
-      - run: pip install -r requirements.txt
+      - uses: ./.github/actions/setup-python
       - name: Check for duplicate lines
         run: |
           cd scripts
@@ -34,12 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: 3.14
-          cache: "pip"
-      - name: Install Requirements
-        run: pip install -r requirements.txt
+      - uses: ./.github/actions/setup-python
       - name: Check if list includes regex domains
         run: |
           cd scripts
@@ -62,10 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: 3.14
-          cache: "pip"
+      - uses: ./.github/actions/setup-python
       - name: Generate DNSMasq config
         run: python3 convert.py dnsmasq
       - name: Install DNSMasq
@@ -78,10 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: 3.14
-          cache: "pip"
+      - uses: ./.github/actions/setup-python
       - name: Generate RPZ zone file
         run: python3 convert.py rpz
       - name: Install BIND tools

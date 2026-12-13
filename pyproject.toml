@@ -1,0 +1,14 @@
+[project]
+name = "no-google"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "dnspython==2.9.2",
+    "python-whois==0.9.6",
+]
+
+[dependency-groups]
+dev = [
+    "black==26.10.1",
+    "pytest==9.2.0",
+]
