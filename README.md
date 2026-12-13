@@ -2,21 +2,32 @@
 
 # Definition of GAFAM
 
-_The GAFAM is an acronym used to describe the five multinational technology companies Google, Amazon, Facebook, Apple and Microsoft, taking the first letters of all these companies. The GAFAM are sometimes referred to as the Big Five due to them being the five most profilific companies in the world. Although in some sectors some of the five companies may be in direct competition, they offer different products or services overall while presenting some common characteristics that deserve to bring them together under the same acronym: by their size, they are particularly influential on the American and European Internet both economically and politically and socially and are regularly the subject of criticism or prosecution on tax matters, abuses of dominant positions and the non-respect of Internet users' privacy._
+GAFAM is an acronym for five multinational technology companies: **G**oogle, **A**mazon, **F**acebook(Meta), **A**pple, and **M**icrosoft. The term is also sometimes used to refer to them collectively as the "Big Five." Although some of these companies compete directly in certain sectors, they offer different products and services overall. They are grouped together because of their size and influence: they have significant economic, political, and social influence over the internet in the United States and Europe. They are also frequently criticized or subject to legal action over tax issues, abuse of dominant market positions, and failure to respect internet users' privacy.
 
 # Purge Google from your network!
 
-Protect yourself from Google's surveillance by using this blocklist! Feel free to criticize our blocklist to make it better and better. Suggestions are welcome!
+Reduce Google's tracking, data collection, and ad profiling with this blocklist!
+
+Feel free to criticize our blocklist to make it better and better. Suggestions are welcome!
+
+
+| Type | URL |
+| -- | -- |
+| Domains | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/google-domains` |
+| Wildcard Domains | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/wildcards-domains` |
+| AdGuard ^$important | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-adguard-important.txt` |
+| AdGuard | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-adguard.txt` |
+| DNSMasq | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-dnsmasq.conf` |
+| Pi-hole | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google.txt` |
+| RPZ | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-rpz.txt` |
+| Unbound | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/pihole-google-unbound.conf` |
+
 
 ## How to use it on my Pi-hole?
 
-Simply go into to your blocklist settings to add:
+Simply go into to your blocklist settings to add `Pi-hole` list above.
 
-```
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google.txt
-```
-
-Or a selection of the domains :
+Or a selection of each domains :
 
 ```
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
