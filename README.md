@@ -31,8 +31,8 @@ Feel free to criticize our blocklist to make it better and better. Suggestions a
 | Type | URL |
 | -- | -- |
 | [ASN](data/ASN.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/ASN.txt` |
-| [IPv4 CIDR](data/ipv4.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv4.txt` |
-| [IPv6 CIDR](data/ipv6.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv6.txt` |
+| [IPv4 CIDR](data/cidr_ipv4.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv4.txt` |
+| [IPv6 CIDR](data/cidr_ipv6.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv6.txt` |
 
 ---
 
