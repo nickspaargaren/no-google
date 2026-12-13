@@ -5,6 +5,7 @@ requires-python = ">=3.11"
 dependencies = [
     "dnspython==2.9.2",
     "python-whois==0.9.6",
+    "tldextract==5.4.0",
 ]
 
 [dependency-groups]
