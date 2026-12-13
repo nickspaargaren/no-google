@@ -2,6 +2,7 @@ import json
 import sys
 from collections import OrderedDict, defaultdict
 from datetime import date
+from functools import cached_property
 from pathlib import Path
 from typing import Dict, List, Set
 
@@ -183,25 +184,26 @@ class DomainBlocklistConverter:
                     if entry != "":
                         f.write(f"||{entry}^$important\n")
 
-    def _get_wildcard_domains(self, entries: List[str]) -> List[str]:
-        """
-        Extract base domains (e.g., 'example.com' from 'sub.example.com').
-        """
-        # Common second-level domain prefixes used in multi-part top-level domains
-        second_level_prefixes = {"co", "com", "net", "org", "gov", "ac", "sch", "edu"}
+    @cached_property
+    def _extract_domain(self):
+        # Only wildcard generation needs the bundled, offline ICANN suffix list.
+        from tldextract import TLDExtract
 
-        base_domains: Set[str] = set()
+        return TLDExtract(suffix_list_urls=(), cache_dir=None)
+
+    def _get_wildcard_domains(self, entries: List[str]) -> List[str]:
+        """Return registrable domains, never bare public suffixes."""
+        base_domains = set()
         for entry in entries:
-            if entry:
-                parts = entry.lower().split(".")
-                if len(parts) >= 2:
-                    # Check if it uses a multi-part top-level domain
-                    if len(parts) >= 3 and parts[-2] in second_level_prefixes:
-                        # For multi-part top-level domains, take last 3 parts (e.g., google.co.uk)
-                        base_domains.add(".".join(parts[-3:]))
-                    else:
-                        # For regular top-level domains, take last 2 parts (e.g., google.com)
-                        base_domains.add(".".join(parts[-2:]))
+            if "." not in entry:
+                continue
+            host = entry.lower()
+            result = self._extract_domain(host)
+            if result.top_domain_under_public_suffix:
+                base_domains.add(result.top_domain_under_public_suffix)
+            elif not result.suffix:
+                # Unknown suffix: preserve the hostname rather than guessing a parent.
+                base_domains.add(host)
         return sorted(base_domains)
 
     def wildcards(self):

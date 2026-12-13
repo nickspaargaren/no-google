@@ -1,5 +1,5 @@
 #This blocklist tries to shorten down the original pihole-google list by keepin only the main domains in the list, making all the linked other domains hosted on those, be blocked as well.
-#Last updated: 2026-12-08
+#Last updated: 2026-12-13
 
 # Analytics
 adgoogle.net
@@ -239,6 +239,7 @@ google.io
 google.iq
 google.is
 google.it
+google.it.ao
 google.je
 google.jo
 google.jp
@@ -333,7 +334,6 @@ gooogleapi.com
 gstatic.org
 healthapp.google
 igoogle.com
-it.ao
 kaggle.com
 looker.com
 loon.com
@@ -382,12 +382,12 @@ youtube.com
 doubleclick-cn.net
 doubleclick.com
 doubleclick.de
+doubleclick.ne.jp
 doubleclick.net
 doubleclickbygoogle.com
 doubleclicksearch.com
 doubleclickusercontent.com
 googledoubleclick.net
-ne.jp
 
 # Fiber
 googlefiber.net
