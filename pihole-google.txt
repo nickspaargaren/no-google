@@ -761,15 +761,6 @@ yfnaw9-dnsotls-ds.metric.gstatic.com
 yuq6xm-dnsotls-ds.metric.gstatic.com
 yvqo1t-dnsotls-ds.metric.gstatic.com
 # Domains
-_caldav._tcp.google.com
-_domainkey.google.com
-_ldap._tcp.google.com
-_netblocks.google.com
-_netblocks2.google.com
-_netblocks3.google.com
-_spf.google.com
-_tcp.google.com
-_tls.google.com
 000f378090e2706f51b54df7358b7608.safeframe.googlesyndication.com
 02935bb043f8644ea3a8d8343db59a20.safeframe.googlesyndication.com
 070ba158d714f0799803d2ff78aba575.safeframe.googlesyndication.com
@@ -787,6 +778,15 @@ _tls.google.com
 9098b63249ee4522c5d8677059fe22e4.safeframe.googlesyndication.com
 96d80cafb2cc6ad351ea76aea0f55d37.safeframe.googlesyndication.com
 98715c0e7c194aa5ccc496a7eb766613.safeframe.googlesyndication.com
+_caldav._tcp.google.com
+_domainkey.google.com
+_ldap._tcp.google.com
+_netblocks.google.com
+_netblocks2.google.com
+_netblocks3.google.com
+_spf.google.com
+_tcp.google.com
+_tls.google.com
 academico.google.com
 account.google.com
 accounts.google.com
@@ -874,8 +874,8 @@ amp.google.com
 analytics.firebaseapp.com
 analytics.google.com
 answer.google.com
-antigravity.google
 answers.google.com
+antigravity.google
 ap.google.com
 api.google.com
 apigee.com
@@ -934,11 +934,11 @@ catalog.google.com
 ccacc69a0d7467ebaac293677146be75.safeframe.googlesyndication.com
 cdff40dad0a98d6b641bfca1a05423a8.safeframe.googlesyndication.com
 chat.google.com
-chronicle.security
 chrome.google.com
 chromecastexperiments.com
 chromeenterprise.google
 chromexperiments.com
+chronicle.security
 classroom.google.com
 client1.google.com
 client2.google.com
@@ -1523,8 +1523,8 @@ news.google.com
 nexus.google.com
 nol.google.com
 notebook.google.com
-notebooklm.google.com
 notebooklm.google
+notebooklm.google.com
 ns-cloud-a1.googledomains.com
 ns-cloud-a2.googledomains.com
 ns-cloud-a3.googledomains.com
@@ -5334,8 +5334,8 @@ merchants.google.com
 partner.skills.google
 partners.skills.google
 passwords.google.com
-patents.google.com
 patentimages.storage.googleapis.com
+patents.google.com
 payments.google.com
 scholar.google.be
 scholar.google.co.uk

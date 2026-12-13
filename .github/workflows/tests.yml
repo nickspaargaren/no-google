@@ -13,6 +13,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Check
         run: black . --check
+      - name: Check category ordering
+        run: make sort-check
 
   duplicates:
     name: No duplicate domains in list
