@@ -30,12 +30,13 @@ Feel free to criticize our blocklist to make it better and better. Suggestions a
 
 | Type | URL |
 | -- | -- |
-| [ASN](ips/ASN.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/ips/ASN.txt` |
-| [IPv4 CIDR](ips/ipv4.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/ips/ipv4.txt` |
-| [IPv6 CIDR](ips/ipv6.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/ips/ipv6.txt` |
+| [ASN](data/ASN.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/ASN.txt` |
+| [IPv4 CIDR](data/ipv4.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv4.txt` |
+| [IPv6 CIDR](data/ipv6.txt) | `https://raw.githubusercontent.com/nickspaargaren/no-google/refs/heads/master/data/cidr_ipv6.txt` |
 
+---
 
-## How to use it on my Pi-hole?
+### How to use it on my Pi-hole?
 
 Simply go into to your blocklist settings to add `Pi-hole` list above.
 
