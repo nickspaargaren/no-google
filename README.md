@@ -1,38 +1,63 @@
 [![No G](https://raw.githubusercontent.com/nickspaargaren/no-google/master/images/GAFAMSPLATTEXTNOGgit.png)](https://github.com/nickspaargaren/no-google)
 
+
 # Definition of GAFAM
 
-_The GAFAM is an acronym used to describe the five multinational technology companies Google, Amazon, Facebook, Apple and Microsoft, taking the first letters of all these companies. The GAFAM are sometimes referred to as the Big Five due to them being the five most profilific companies in the world. Although in some sectors some of the five companies may be in direct competition, they offer different products or services overall while presenting some common characteristics that deserve to bring them together under the same acronym: by their size, they are particularly influential on the American and European Internet both economically and politically and socially and are regularly the subject of criticism or prosecution on tax matters, abuses of dominant positions and the non-respect of Internet users' privacy._
+GAFAM is an acronym for five multinational technology companies: **G**oogle, **A**mazon, **F**acebook(Meta), **A**pple, and **M**icrosoft. The term is also sometimes used to refer to them collectively as the "Big Five." Although some of these companies compete directly in certain sectors, they offer different products and services overall. They are grouped together because of their size and influence: they have significant economic, political, and social influence over the internet in the United States and Europe. They are also frequently criticized or subject to legal action over tax issues, abuse of dominant market positions, and failure to respect internet users' privacy.
+
 
 # Purge Google from your network!
 
-Protect yourself from Google's surveillance by using this blocklist! Feel free to criticize our blocklist to make it better and better. Suggestions are welcome!
+Reduce Google's tracking, data collection, and ad profiling with this blocklist!
 
-## How to use it on my Pi-hole?
+Feel free to criticize our blocklist to improve it. Suggestions are welcome!
 
-Simply go into to your blocklist settings to add:
+- **Domains**: For your DNS solution
+
+| Type | Domains |
+| -- | -- |
+| [Domains](google-domains) | 0 |
+| [Wildcard Domains](wildcards-domains) | 0 |
+| [AdGuard](pihole-google-adguard.txt) | 0 |
+| [AdGuard ^$important](pihole-google-adguard-important.txt) | 0 |
+| [DNSMasq](pihole-google-dnsmasq.conf) | 0 |
+| [Pi-hole](pihole-google.txt) | 0 |
+| [RPZ](pihole-google-rpz.txt) | 0 |
+| [Unbound](pihole-google-unbound.conf) | 0 |
+
+
+- **IP/ASN**: For Firewall
+
+| Type | Records |
+| -- | -- |
+| [ASN](data/ASN.txt) | 0 |
+| [IPv4 CIDR](data/cidr_ipv4.txt) | 0 |
+| [IPv6 CIDR](data/cidr_ipv6.txt) | 0 |
+
+
+---
+
+### How to use it on my Pi-hole?
+
+Simply go to your blocklist settings and add the `Pi-hole` list above.
+
+Or a selection of each domains :
 
 ```
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google.txt
-```
-
-Or a selection of the domains :
-
-```
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/proxiesparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/productsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/mailparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/generalparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fontsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/firebaseparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/doubleclickparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/domainsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/dnsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/androidparsed
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/analyticsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/androidparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/dnsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/domainsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/doubleclickparsed
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fiberparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/firebaseparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fontsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/generalparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/mailparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/productsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/proxiesparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
 ```
 
 (Combining those with the main whole filter is useless and not recommended, however, feel free to combine the different smaller filters)
@@ -40,26 +65,19 @@ https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fib
 ### :warning: Important regex filters not included in blocklist
 
 ```
+# e.g. tygbrbooefk4.cache.l.google.com
 .*[`^.`]l.google.com$
-```
 
-<sup>For example tygbrbooefk4.cache.l.google.com</sup>
-
-```
+# e.g. r14---sn-vgqs7ned.googlevideo.com
 .*[`^.`]googlevideo.com$
-```
 
-<sup>For example r14---sn-vgqs7ned.googlevideo.com</sup>
-
-## Youtube Advertisements Regex
-
-```
+# Youtube Advertisements Regex
 ^r[0123456789]+((-{3})|(.))sn-.{8}.googlevideo.com$
 ```
 
-NOTE: Youtube advertisements are pretty difficult to block trough DNS, as they mainly use a couple of domains for delivering advertisements, but they may also use those same domains for delivering other types of contents that you might not want to block.
+📖 Youtube advertisements are pretty difficult to block trough DNS, as they mainly use a couple of domains for delivering advertisements, but they may also use those same domains for delivering other types of contents that you might not want to block.
 
-## Regex filters
+### Regex filters
 
 ```
 (.*\.|^)((think)?with)?google($|((adservices|apis|mail|static|syndication|tagmanager|tagservices|usercontent|zip|-analytics)($|\..+)))
@@ -77,52 +95,48 @@ You can also easily use the modified [pihole regex installer script](https://git
 
 ```
 curl -sSl https://raw.githubusercontent.com/nickspaargaren/no-google/master/install.py | python3
-
 ```
 
-and then, executing it. It should add all of the above regex automatically.
+Then execute it. It should add all of the above regex automatically.
 
 ## FAQ
 
 <details>
   <summary>Can I use it with <a href="https://nextdns.io">NextDNS</a>?</summary>
-  <p>Yep ! It is available in their selection of domains list, labeled as ¨No Google¨. NextDNS is using the wildcard-domains format, so you will have to manually whitelist some specific services, as it will block everything Google related.</p>
+  <p>Yep! It is available in NextDNS’ list of domains, labeled "No Google." NextDNS uses wildcard-domain filters, so you may need to manually allow specific services; otherwise, it will block <i>everything</i> related to Google.</p>
 </details>
 
 <details>
-  <summary>Can I use it with my other ads/domains blocker program ?</summary>
-  <p>Surely! If it does indeed support the host or domains type of filters. Import it manually, or <a href="https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/nickspaargaren/no-google/master/google-domains&title=no-google">click on this link</a> if you are using a web browser extension.</p>
+  <summary>Can I use it with my other ad/domain-blocking program?</summary>
+  <p>Sure! If it supports host-file or domain-based filters, you can import the list manually. Alternatively, <a href="https://subscribe.adblockplus.org/?location=https://raw.githubusercontent.com/nickspaargaren/no-google/master/google-domains&title=no-google">click this link</a> if you're using a browser extension.</p>
 </details>
 
 <details>
   <summary>Can I use it with anything other than Pi-hole?</summary>
-  <p>Sure thing, the No Google list is declined into multiples formats types, as an host format, domains/urls format and a wildcard format.</p>
+  <p>Sure! The No Google list is available in multiple formats, including hosts-file, domain, and wildcard formats.</p>
 </details>
 
 <details>
   <summary>Can I use it with DNS servers that support RPZ (Response Policy Zones)?</summary>
-  <p>Yes! We provide an RPZ format that works with BIND, Knot, Unbound, and other DNS servers supporting Response Policy Zones. Simply use:</p>
+  <p>Yes! We provide an RPZ format that works with BIND, Knot, Unbound, and other DNS servers that support Response Policy Zones. Simply use:</p>
   <pre>https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google-rpz.txt</pre>
   <p>Configure your DNS server to load this as an RPZ zone file. The format uses QNAME triggers with NXDOMAIN actions to block Google domains and all their subdomains.</p>
 </details>
 
 <details>
-  <summary>Hum, do you got any mirrors of the list ?</summary>
-  <p>Yes indeed, We have a GitLab host mirror of the repo available at this address : https://framagit.org/PoorPocketsMcNewHold/no-google
-Note that the main filter is being worked here, so, updates and modifications on the Gitlab source will have to be updated manually.
-Otherwise, if you do prefer to use Gitlab, feel free to use it, and even contribute to our list there instead!</p>
+  <summary>Hmm, are there any mirrors of the list?</summary>
+  <p>Yes. We have a GitLab-hosted mirror of the repository available at <a href="https://framagit.org/PoorPocketsMcNewHold/no-google">this address</a>. The main filter is maintained here, so updates and modifications to the GitLab mirror must be applied manually. If you prefer to use GitLab, feel free to use the mirror and contribute to the list there.</p>
 </details>
+
 
 ## Development
 
-Run `make` to list all available commands.
-
-### The converter program
+Run `make` to list the available commands.
 
 #### Data conversion
 
-The program `convert.py` will read `pihole-google.txt` as input file and convert its
-content into different output formats. It can be invoked like
+The `convert.py` program reads `pihole-google.txt` as input and converts its contents into different output formats. 
+Run it using one of the following commands:
 
 ```shell
 python3 convert.py pihole
@@ -131,7 +145,7 @@ python3 convert.py unbound
 python3 convert.py dnsmasq
 ```
 
-In order to produce all different output formats, run
+To produce all available output formats, run:
 
 ```shell
 python3 convert.py all
@@ -139,27 +153,27 @@ python3 convert.py all
 
 #### JSON output
 
-It also can output the data in JSON format:
+The program can also output the data in JSON format:
 
 ```shell
 python3 convert.py json
 ```
 
-With this output, and the `jq` program, the data can be filtered and manipulated easily.
-In the following section, you can find corresponding examples.
+You can then use the `jq` program to filter and manipulate the data. The following examples show how:
 
 ```shell
-# Produce list of all category names
+# List all category names
 python3 convert.py json | jq -r 'keys | .[]'
 
-# Produce list of domains for the `Doubleclick` category only
+# List domains in the `Doubleclick` category
 python3 convert.py json | jq -r '.Doubleclick | .[]'
 
-# Produce list of domains for the `Analytics` and `Doubleclick` categories
+# List domains in the `Analytics` and `Doubleclick` categories
 python3 convert.py json | jq -r '(.Analytics,.Doubleclick) | .[]'
 ```
 
-## Can I block the other letters of GAFAM ?
+
+## Can I block the other GAFAM companies?
 
 Of course, here’s some filterlists that should help you accomplish that.
 
@@ -170,5 +184,7 @@ Of course, here’s some filterlists that should help you accomplish that.
 **A**mazon : https://github.com/nickspaargaren/no-amazon
 
 **M**icrosoft : https://raw.githubusercontent.com/jmdugan/blocklists/master/corporations/microsoft/all
+
+And perhaps - [**C**loudflare](https://0xacab.org/dCF/deCloudflare) too: https://archive.org/details/cloudflare_domains/
 
 [![https://gafam.info](https://raw.githubusercontent.com/nickspaargaren/no-google/master/images/gafam-poster-en-color.png)](https://gafam.info)

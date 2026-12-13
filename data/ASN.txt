@@ -1,0 +1,46 @@
+# This list contains ASNames owned by Google.
+AS139070 # Google Asia Pacific Pte. Ltd.
+AS139190 # Google Asia Pacific Pte. Ltd.
+AS13949 # Google LLC
+AS151231 # GOOGLE CHINA INFOTECH OU
+AS15169 # Google LLC
+AS16550 # Google LLC
+AS16591 # Google Fiber Inc.
+AS19425 # Google LLC
+AS19448 # Google Fiber Inc.
+AS19527 # Google LLC
+AS209504 # Google Cloud EMEA Ltd
+AS209519 # Google Cloud EMEA Ltd
+AS209539 # Google Cloud EMEA Ltd
+AS214609 # Google Cloud EMEA Ltd
+AS214611 # Google Cloud EMEA Ltd
+AS22577 # Google LLC
+AS22859 # Google LLC
+AS26684 # Google LLC
+AS26910 # Google LLC
+AS32381 # Google Access LLC
+AS33715 # Google LLC
+AS36039 # Google LLC
+AS36040 # Google LLC
+AS36383 # Google LLC
+AS36384 # Google LLC
+AS36385 # Google LLC
+AS36411 # Google LLC
+AS36492 # Google, LLC
+AS36520 # Google LLC
+AS36561 # Google LLC
+AS36987 # Google Kenya Limited
+AS394089 # Google LLC
+AS394507 # Google LLC
+AS394639 # Google LLC
+AS395973 # Google LLC
+AS396178 # Google LLC
+AS396982 # Google LLC
+AS402726 # Google LLC
+AS402727 # Google LLC
+AS40873 # Google LLC
+AS41264 # Google Switzerland GmbH
+AS43515 # Google Ireland Limited
+AS45566 # Google Singapore Pte. Ltd.
+AS55023 # Google LLC
+AS6432 # Google Fiber Inc.
