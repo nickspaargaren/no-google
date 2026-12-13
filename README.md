@@ -10,7 +10,7 @@ GAFAM is an acronym for five multinational technology companies: **G**oogle, **A
 
 Reduce Google's tracking, data collection, and ad profiling with this blocklist!
 
-Feel free to criticize our blocklist to make it better and better. Suggestions are welcome!
+Feel free to criticize our blocklist to improve it. Suggestions are welcome!
 
 - **Domains**: For your DNS solution
 
@@ -38,25 +38,25 @@ Feel free to criticize our blocklist to make it better and better. Suggestions a
 
 ### How to use it on my Pi-hole?
 
-Simply go into to your blocklist settings to add `Pi-hole` list above.
+Simply go to your blocklist settings and add the `Pi-hole` list above.
 
 Or a selection of each domains :
 
 ```
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/proxiesparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/productsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/mailparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/generalparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fontsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/firebaseparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/doubleclickparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/domainsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/dnsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/androidparsed
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/analyticsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/androidparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/dnsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/domainsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/doubleclickparsed
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fiberparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/firebaseparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fontsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/generalparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/mailparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/productsparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/proxiesparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed
+https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
 ```
 
 (Combining those with the main whole filter is useless and not recommended, however, feel free to combine the different smaller filters)
@@ -96,7 +96,7 @@ You can also easily use the modified [pihole regex installer script](https://git
 curl -sSl https://raw.githubusercontent.com/nickspaargaren/no-google/master/install.py | python3
 ```
 
-and then, executing it. It should add all of the above regex automatically.
+Then execute it. It should add all of the above regex automatically.
 
 ## FAQ
 
@@ -112,7 +112,7 @@ and then, executing it. It should add all of the above regex automatically.
 
 <details>
   <summary>Can I use it with anything other than Pi-hole?</summary>
-  <p>Sure! The No Google list is available in multiple formats, including hosts-file, domain/URL, and wildcard formats.</p>
+  <p>Sure! The No Google list is available in multiple formats, including hosts-file, domain, and wildcard formats.</p>
 </details>
 
 <details>
@@ -135,7 +135,7 @@ Run `make` to list the available commands.
 #### Data conversion
 
 The `convert.py` program reads `pihole-google.txt` as input and converts its contents into different output formats. 
-Run it with one of the following commands:
+Run it using one of the following commands:
 
 ```shell
 python3 convert.py pihole
@@ -172,7 +172,7 @@ python3 convert.py json | jq -r '(.Analytics,.Doubleclick) | .[]'
 ```
 
 
-## Can I block the other letters of GAFAM ?
+## Can I block the other GAFAM companies?
 
 Of course, here’s some filterlists that should help you accomplish that.
 
@@ -183,5 +183,7 @@ Of course, here’s some filterlists that should help you accomplish that.
 **A**mazon : https://github.com/nickspaargaren/no-amazon
 
 **M**icrosoft : https://raw.githubusercontent.com/jmdugan/blocklists/master/corporations/microsoft/all
+
+And perhaps - [**C**loudflare](https://0xacab.org/dCF/deCloudflare) too: https://archive.org/details/cloudflare_domains/
 
 [![https://gafam.info](https://raw.githubusercontent.com/nickspaargaren/no-google/master/images/gafam-poster-en-color.png)](https://gafam.info)
