@@ -19,10 +19,26 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - uses: ./.github/actions/setup-python
-      - name: Check for NXDOMAIN responses
+      - name: Restore only the preceding successful weekly check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          cd scripts
-          python3 dnscheck.py --report "$RUNNER_TEMP/dns-report.md"
+          previous=$(gh run list --workflow dns-check.yml --event schedule --limit 3 \
+            --json number,databaseId,conclusion \
+            --jq ".[] | select(.number == $((GITHUB_RUN_NUMBER - 1)) and .conclusion == \"success\") | .databaseId")
+          if [[ -n "$previous" ]]; then
+            gh run download "$previous" --name dns-history --dir "$RUNNER_TEMP/previous" \
+              && cp "$RUNNER_TEMP/previous/history.json" "$RUNNER_TEMP/history.json" \
+              || echo "::warning::No previous DNS history available; starting a new check."
+          fi
+      - name: Check for NXDOMAIN responses
+        run: python3 scripts/dnscheck.py --history "$RUNNER_TEMP/history.json" --report "$RUNNER_TEMP/dns-report.md"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dns-history
+          path: ${{ runner.temp }}/history.json
+          retention-days: 14
+          overwrite: true
       - name: Check for changes
         id: check_changes
         run: |
@@ -30,7 +46,7 @@ jobs:
             echo "NXDOMAIN responses found"
             echo "changes_detected=true" >> $GITHUB_ENV
           else
-            echo "No NXDOMAIN responses found"
+            echo "No confirmed removals"
             echo "changes_detected=false" >> $GITHUB_ENV
           fi
       - name: Commit updated pihole-google.txt
