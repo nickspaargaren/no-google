@@ -33,7 +33,11 @@ def confirmed_missing(domain):
     for address in NAMESERVERS:
         try:
             query(address, domain, "NS")
-        except dns.resolver.NXDOMAIN:
+        except dns.resolver.NXDOMAIN as error:
+            # A CNAME in the answer means the target, not the alias, is missing.
+            responses = error.responses()
+            if not responses or any(reply.answer for reply in responses.values()):
+                return False
             continue
         except dns.exception.DNSException:
             # No NS records, SERVFAIL and timeouts are not evidence of absence.

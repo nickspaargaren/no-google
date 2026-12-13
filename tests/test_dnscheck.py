@@ -1,7 +1,10 @@
 from datetime import date, timedelta
 from unittest.mock import patch
 
+import dns.message
+import dns.rcode
 import dns.resolver
+import dns.rrset
 import pytest
 
 from scripts.dnscheck import check_list
@@ -20,10 +23,11 @@ def weekly_check(tmp_path):
             if domain != "mail.example.com":
                 return
             addresses.extend(resolver.nameservers)
-            if len(addresses) == 1:
-                raise dns.resolver.NXDOMAIN
-            if second:
-                raise second
+            error = dns.resolver.NXDOMAIN if len(addresses) == 1 else second
+            if error is dns.resolver.NXDOMAIN:
+                raise missing_response(domain)
+            if error:
+                raise error
 
         with patch.object(dns.resolver.Resolver, "resolve", resolve):
             check_list(
@@ -36,6 +40,25 @@ def weekly_check(tmp_path):
         return source.read_text(), report.read_text()
 
     return run
+
+
+def missing_response(domain, target=None):
+    query = dns.message.make_query(domain, "NS")
+    name = query.question[0].name
+    reply = dns.message.make_response(query)
+    reply.set_rcode(dns.rcode.NXDOMAIN)
+    if target:
+        reply.answer.append(dns.rrset.from_text(name, 300, "IN", "CNAME", target))
+    return dns.resolver.NXDOMAIN(qnames=[name], responses={name: reply})
+
+
+def test_missing_cname_target_keeps_alias_and_resets_history(weekly_check):
+    weekly_check(0)
+    alias = missing_response("mail.example.com", "missing.example.com.")
+    source, report = weekly_check(7, alias)
+    assert "mail.example.com" in source
+    assert "Proposed removals: **0**" in report
+    assert "mail.example.com" in weekly_check(14)[0]
 
 
 @pytest.mark.parametrize(
