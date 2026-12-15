@@ -75,6 +75,14 @@ jobs:
       - uses: ./.github/actions/setup-python
       - run: python -m pytest tests/test_wildcards.py
 
+  readme:
+    name: Check README category table
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-python
+      - run: python -m pytest tests/test_readme.py
+
   rpz:
     name: Check RPZ zone file
     runs-on: ubuntu-latest
