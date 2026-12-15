@@ -18,6 +18,10 @@ class DomainBlocklistConverter:
     WILDCARDS_FILE = "wildcards-domains"
     RPZ_FILE = "pihole-google-rpz.txt"
     CATEGORIES_PATH = "categories"
+    README_FILE = "README.md"
+    README_TABLE_START = "<!-- category-table:start -->"
+    README_TABLE_END = "<!-- category-table:end -->"
+    RAW_URL = "https://raw.githubusercontent.com/nickspaargaren/no-google/master"
 
     BLOCKLIST_ABOUT = "This blocklist helps to restrict access to Google and its domains. Contribute at https://github.com/nickspaargaren/no-google"
 
@@ -227,6 +231,10 @@ class DomainBlocklistConverter:
                         if entry != "":
                             f.write(f"{entry}\n")
 
+    @staticmethod
+    def _category_filename(category: str) -> str:
+        return category.replace(" ", "").lower()
+
     def categories(self):
         """
         Produce individual per-category blocklist files.
@@ -248,7 +256,7 @@ class DomainBlocklistConverter:
         for category, entries in self.data.items():
 
             # Compute file names.
-            filename = category.replace(" ", "").lower()
+            filename = self._category_filename(category)
             filepath = Path(self.CATEGORIES_PATH).joinpath(filename)
             text_file = filepath.with_suffix(".txt")
             parsed_file = str(filepath) + "parsed"
@@ -256,6 +264,33 @@ class DomainBlocklistConverter:
             # Write two flavours of per-category file.
             write_file(text_file, category, entries, line_prefix="0.0.0.0 ")
             write_file(parsed_file, category, entries)
+
+    def category_table(self) -> str:
+        """
+        Markdown table of the per-category Pi-hole lists with their domain counts.
+        """
+        rows = ["| Category | Domains | Pi-hole list |", "| --- | ---: | --- |"]
+        total = 0
+        for category, entries in self.data.items():
+            count = sum(1 for entry in entries if entry != "")
+            total += count
+            path = f"{self.CATEGORIES_PATH}/{self._category_filename(category)}parsed"
+            rows.append(f"| {category} | {count} | [{path}]({self.RAW_URL}/{path}) |")
+        rows.append(
+            f"| **All categories** | **{total}** | [{self.INPUT_FILE}]({self.RAW_URL}/{self.INPUT_FILE}) |"
+        )
+        return "\n".join(rows) + "\n"
+
+    def readme(self):
+        """
+        Refresh the category table of the README, between its two markers.
+        """
+        with open(self.README_FILE, encoding="utf-8") as f:
+            text = f.read()
+        start = text.index(self.README_TABLE_START) + len(self.README_TABLE_START)
+        end = text.index(self.README_TABLE_END, start)
+        with open(self.README_FILE, "w", encoding="utf-8") as f:
+            f.write(text[:start] + "\n" + self.category_table() + text[end:])
 
     def duplicates(self):
         """
@@ -316,6 +351,7 @@ if __name__ == "__main__":
         "adguard_important",
         "wildcards",
         "categories",
+        "readme",
     ]
     special_candidates = ["all", "duplicates", "json"]
     subcommand = None

@@ -26,5 +26,6 @@ jobs:
         - Wildcards-domains list update
         - Unbound list update
         - DNSMasq list update
-        - RPZ list update"
+        - RPZ list update
+        - README category table update"
         git push

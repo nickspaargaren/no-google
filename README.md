@@ -33,24 +33,33 @@ Add this URL to your Pi-hole blocklist settings:
 https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google.txt
 ```
 
-To block only selected categories, add one or more of these URLs instead:
+To block only selected categories, add the URL of one or more of these lists instead:
 
-```
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/analyticsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/androidparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/dnsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/domainsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/doubleclickparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fiberparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/firebaseparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fontsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/generalparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/mailparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/productsparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/proxiesparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed
-https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed
-```
+<!-- category-table:start -->
+| Category | Domains | Pi-hole list |
+| --- | ---: | --- |
+| Analytics | 438 | [categories/analyticsparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/analyticsparsed) |
+| Android | 98 | [categories/androidparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/androidparsed) |
+| Area120 | 9 | [categories/area120parsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/area120parsed) |
+| DNS | 213 | [categories/dnsparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/dnsparsed) |
+| Domains | 1132 | [categories/domainsparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/domainsparsed) |
+| Doubleclick | 221 | [categories/doubleclickparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/doubleclickparsed) |
+| Fiber | 9 | [categories/fiberparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fiberparsed) |
+| Firebase | 662 | [categories/firebaseparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/firebaseparsed) |
+| Fonts | 2 | [categories/fontsparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fontsparsed) |
+| General | 1868 | [categories/generalparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/generalparsed) |
+| Mail | 139 | [categories/mailparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/mailparsed) |
+| Pagelink | 500 | [categories/pagelinkparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/pagelinkparsed) |
+| Products | 66 | [categories/productsparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/productsparsed) |
+| Proxies | 231 | [categories/proxiesparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/proxiesparsed) |
+| Short Links | 9 | [categories/shortlinksparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/shortlinksparsed) |
+| Youtube | 614 | [categories/youtubeparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed) |
+| Fitbit | 473 | [categories/fitbitparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/fitbitparsed) |
+| Nest | 107 | [categories/nestparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/nestparsed) |
+| Jibemobile | 5 | [categories/jibemobileparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/jibemobileparsed) |
+| Tenor | 6 | [categories/tenorparsed](https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/tenorparsed) |
+| **All categories** | **6802** | [pihole-google.txt](https://raw.githubusercontent.com/nickspaargaren/no-google/master/pihole-google.txt) |
+<!-- category-table:end -->
 
 ### :warning: Important regex filters not included in blocklist
 
